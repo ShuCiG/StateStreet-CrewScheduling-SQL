@@ -1,6 +1,6 @@
 IF NOT EXISTS (SELECT 1 FROM sys.partition_functions WHERE name = N'pf_prod_month_utc')
 BEGIN
-  EXEC('CREATE PARTITION FUNCTION pf_prod_month_utc (datetime2) AS RANGE RIGHT FOR VALUES
+  EXEC('CREATE PARTITION FUNCTION pf_prod_month_utc (datetime2(3)) AS RANGE RIGHT FOR VALUES
   (
     ''2025-01-01T00:00:00'',''2025-02-01T00:00:00'',''2025-03-01T00:00:00'',
     ''2025-04-01T00:00:00'',''2025-05-01T00:00:00'',''2025-06-01T00:00:00'',
